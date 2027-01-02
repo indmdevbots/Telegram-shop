@@ -316,7 +316,6 @@ async def product_download_link(update: Update, context: ContextTypes.DEFAULT_TY
 
 async def product_keys(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Handle product keys input for KEY products (text or file upload)."""
-    from database import ProductKey
     from utils import parse_keys_from_text
 
     # Create cancel button for error messages
@@ -810,7 +809,6 @@ async def edit_category_value(update: Update, context: ContextTypes.DEFAULT_TYPE
 
         session.commit()
 
-        from utils import create_admin_category_menu_keyboard
         keyboard = [
             [InlineKeyboardButton("✏️ Edit Another Category", callback_data="admin_edit_category")],
             [InlineKeyboardButton("🔙 Back to Category Menu", callback_data="admin_manage_categories")]
